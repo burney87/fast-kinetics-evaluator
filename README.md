@@ -35,24 +35,11 @@
 
 ## Installation & Usage
 
-### Running Without Installation (Browser / Standalone Executable)
-
-- **In Your Browser via GitHub Codespaces (No Local Setup):**
-  Launch a cloud-based Linux desktop environment directly from GitHub with Python and all dependencies pre-installed:
-
-  [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/burney87/fast-kinetics-evaluator)
-
-  1. Click the badge above (or **Code -> Codespaces -> Create codespace on main**).
-  2. Wait ~2 minutes for the container setup to finish. When the **Desktop (noVNC)** browser tab opens (default password: `vscode`), open a terminal inside the Codespace and run:
-     ```bash
-     python Fast_Kinetics_Evaluator_1.0.0.py
-     ```
-  3. Load `sample_data/casein_sucrose40_THT.txt` to test the full workflow immediately.
-
-- **Windows Standalone Executable (`.exe`):**
-  Download `Fast_Kinetics_Evaluator_1.0.0.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
+### Windows Standalone Executable (No Installation Required)
+Download `Fast_Kinetics_Evaluator_1.0.0.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
 
 ### Direct Install via `pip` (Without Cloning)
+Install the package directly from GitHub into your Python environment (Python 3.9+ with `tkinter` required; on Debian/Ubuntu Linux install `python3-tk` if missing):
 ```bash
 pip install git+[https://github.com/burney87/fast-kinetics-evaluator.git](https://github.com/burney87/fast-kinetics-evaluator.git)
 python -m "Fast_Kinetics_Evaluator_1.0.0"
@@ -74,6 +61,7 @@ pip install -r requirements.txt
 ```bash
 python Fast_Kinetics_Evaluator_1.0.0.py
 ```
+
 Click any circular **`i`** icon in a panel title or the **`Software Overview`** button in the top bar to open the built-in interactive User Manual. A full illustrated PDF guide is also included (`Fast_Kinetics_Evaluator_1_0_0_User_Manual.pdf`).
 
 ---
