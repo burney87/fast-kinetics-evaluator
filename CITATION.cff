@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Fast Kinetics Evaluator"
+message: "If you use this software in your research, please cite it using the metadata from this file (and the associated reference article once published)."
+type: software
+authors:
+  - family-names: "Bőcskei-Antal"
+    given-names: "Barnabás"
+    email: "babarnabas87@gmail.com"
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/burney87/fast-kinetics-evaluator"
