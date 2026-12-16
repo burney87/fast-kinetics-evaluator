@@ -1,4 +1,5 @@
 # Fast Kinetics Evaluator 1.0.0
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25266193.svg)](https://doi.org/10.5281/zenodo.25266193)
 
 **Fast Kinetics Evaluator** is a standalone desktop scientific software tool designed to reconstruct and evaluate kinetic trajectories from **full emission spectra recorded sequentially over time** (cyclic spectral scans, e.g., on Edinburgh Instruments FLS980 or compatible spectrometers). Unlike conventional single-wavelength kinetic tools, it extracts kinetic time courses by averaging emission intensities within a user-defined spectral window $[\lambda_{\text{center}} - \text{HW}, \lambda_{\text{center}} + \text{HW}]$, enabling simultaneous spectral quality control, peak-shift detection, statistical outlier filtering, non-linear curve fitting, and publication-grade export.
 
@@ -86,7 +87,7 @@ If you use **Fast Kinetics Evaluator** in your research or publications, please 
   version      = {1.0.0},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.XXXXXXX},
+  doi          = {10.5281/zenodo.25266194},
   url          = {[https://github.com/burney87/fast-kinetics-evaluator](https://github.com/burney87/fast-kinetics-evaluator)}
 }
 ```
