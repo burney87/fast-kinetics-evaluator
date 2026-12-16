@@ -35,17 +35,42 @@
 
 ## Installation & Usage
 
-### Prerequisites
+### Running Without Installation (Browser / Standalone Executable)
+
+- **In Your Browser via GitHub Codespaces (No Local Setup):**
+  Launch a cloud-based Linux desktop environment directly from GitHub with Python and all dependencies pre-installed:
+
+  [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/burney87/fast-kinetics-evaluator)
+
+  1. Click the badge above (or **Code -> Codespaces -> Create codespace on main**).
+  2. Wait ~2 minutes for the container setup to finish. When the **Desktop (noVNC)** browser tab opens (default password: `vscode`), open a terminal inside the Codespace and run:
+     ```bash
+     python Fast_Kinetics_Evaluator_1.0.0.py
+     ```
+  3. Load `sample_data/casein_sucrose40_THT.txt` to test the full workflow immediately.
+
+- **Windows Standalone Executable (`.exe`):**
+  Download `Fast_Kinetics_Evaluator_1.0.0.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
+
+### Direct Install via `pip` (Without Cloning)
+```bash
+pip install git+[https://github.com/burney87/fast-kinetics-evaluator.git](https://github.com/burney87/fast-kinetics-evaluator.git)
+python -m "Fast_Kinetics_Evaluator_1.0.0"
+```
+
+### Local Source Setup (Manual Clone)
+
+#### Prerequisites
 - Python 3.9 or newer (with `tkinter` enabled, included in standard Windows/macOS Python installers; on Debian/Ubuntu Linux install `python3-tk` if missing).
 
-### Setup
+#### Setup
 ```bash
 git clone [https://github.com/burney87/fast-kinetics-evaluator.git](https://github.com/burney87/fast-kinetics-evaluator.git)
 cd fast-kinetics-evaluator
 pip install -r requirements.txt
 ```
 
-### Running the Application
+#### Running the Application
 ```bash
 python Fast_Kinetics_Evaluator_1.0.0.py
 ```
