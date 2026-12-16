@@ -41,7 +41,7 @@ Download `Fast_Kinetics_Evaluator_1.0.0.exe` directly from the [Releases](https:
 ### Direct Install via `pip` (Without Cloning)
 Install the package directly from GitHub into your Python environment (Python 3.9+ with `tkinter` required; on Debian/Ubuntu Linux install `python3-tk` if missing):
 ```bash
-pip install git+[https://github.com/burney87/fast-kinetics-evaluator.git](https://github.com/burney87/fast-kinetics-evaluator.git)
+pip install git+https://github.com/burney87/fast-kinetics-evaluator.git
 python -m "Fast_Kinetics_Evaluator_1.0.0"
 ```
 
@@ -52,7 +52,7 @@ python -m "Fast_Kinetics_Evaluator_1.0.0"
 
 #### Setup
 ```bash
-git clone [https://github.com/burney87/fast-kinetics-evaluator.git](https://github.com/burney87/fast-kinetics-evaluator.git)
+git clone https://github.com/burney87/fast-kinetics-evaluator.git
 cd fast-kinetics-evaluator
 pip install -r requirements.txt
 ```
@@ -101,7 +101,7 @@ If you use **Fast Kinetics Evaluator** in your research or publications, please 
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25266194},
-  url          = {[https://github.com/burney87/fast-kinetics-evaluator](https://github.com/burney87/fast-kinetics-evaluator)}
+  url          = {https://github.com/burney87/fast-kinetics-evaluator}
 }
 ```
 
