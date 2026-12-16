@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast-kinetics-evaluator"
+version = "1.0.0"
+description = "Batch evaluation, spectral quality control, outlier filtering, and non-linear kinetic curve fitting for cyclic fluorescence emission scans."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Barnabás Bőcskei-Antal", email = "babarnabas87@gmail.com" }
+]
+dependencies = [
+  "numpy",
+  "scipy",
+  "matplotlib",
+  "openpyxl"
+]
+
+[project.urls]
+Homepage = "https://github.com/burney87/fast-kinetics-evaluator"
+Repository = "https://github.com/burney87/fast-kinetics-evaluator"
+
+[tool.setuptools]
+py-modules = ["Fast_Kinetics_Evaluator_1.0.0"]
