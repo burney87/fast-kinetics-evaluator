@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "Fast Kinetics Evaluator Desktop",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "image": "ghcr.io/burney87/fast-kinetics-evaluator-env:latest",
   "features": {
     "ghcr.io/devcontainers/features/desktop-lite:1": {}
   },
@@ -11,8 +11,7 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-tk fonts-liberation && pip install --no-cache-dir -r requirements.txt",
-  "postStartCommand": "nohup bash -c 'DISPLAY=:1 python Fast_Kinetics_Evaluator_1.0.0.py' >/tmp/fke.log 2>&1 &",
+  "postStartCommand": "nohup bash -c 'until DISPLAY=:1 xdpyinfo >/dev/null 2>&1; do sleep 1; done; DISPLAY=:1 python Fast_Kinetics_Evaluator_1.0.0.py' >/tmp/fke.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": [
