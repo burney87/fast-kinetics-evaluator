@@ -1,9 +1,6 @@
 ﻿{
   "name": "Fast Kinetics Evaluator Desktop",
   "image": "ghcr.io/burney87/fast-kinetics-evaluator-env:latest",
-  "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
-  },
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
@@ -11,7 +8,7 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "nohup bash -c 'until DISPLAY=:1 xdpyinfo >/dev/null 2>&1; do sleep 1; done; DISPLAY=:1 python Fast_Kinetics_Evaluator_1.0.0.py' >/tmp/fke.log 2>&1 &",
+  "postStartCommand": "/usr/local/bin/start-desktop.sh",
   "customizations": {
     "vscode": {
       "extensions": [
