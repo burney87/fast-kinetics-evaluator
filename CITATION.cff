@@ -9,4 +9,5 @@ authors:
 version: 1.0.0
 date-released: 2026-12-16
 license: MIT
+doi: "10.5281/zenodo.25266194"
 repository-code: "https://github.com/burney87/fast-kinetics-evaluator"
