@@ -38,6 +38,15 @@
 ### Windows Standalone Executable (No Installation Required)
 Download `Fast_Kinetics_Evaluator_1.0.1.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
 
+### macOS Standalone App (Intel x86_64, No Installation Required)
+Download `Fast_Kinetics_Evaluator_v1.0.1_macOS_x86_64.zip` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page, unzip it, and drag `Fast Kinetics Evaluator.app` into your `/Applications` folder — no Python installation required.
+
+- **Compatibility:** Built for **Intel (x86_64)** macOS; runs on Apple Silicon Macs (M1/M2/M3/M4) via Rosetta 2.
+- **First Launch (Gatekeeper):** Because the app bundle is unsigned, macOS may block it on first launch. Run this command once in Terminal to remove the quarantine flag:
+  ```bash
+  xattr -cr "/Applications/Fast Kinetics Evaluator.app"
+  ```
+
 ### Direct Install via `pip` (Without Cloning)
 Install the package directly from GitHub into your Python environment (Python 3.9+ with `tkinter` required; on Debian/Ubuntu Linux install `python3-tk` if missing):
 ```bash
