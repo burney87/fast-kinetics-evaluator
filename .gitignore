@@ -222,3 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 sample_data/Evaluated_Excel/
+
+build/
+dist/
+*.spec
+.DS_Store
