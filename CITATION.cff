@@ -6,7 +6,7 @@ authors:
   - family-names: "Bőcskei-Antal"
     given-names: "Barnabás"
     email: "babarnabas87@gmail.com"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-16
 license: MIT
 doi: "10.5281/zenodo.25266194"

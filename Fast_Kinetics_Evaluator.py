@@ -1,3 +1,6 @@
+import os, pathlib
+os.environ["MPLCONFIGDIR"] = str(pathlib.Path.home() / ".matplotlib")
+
 import os
 import re
 import sys
@@ -21,7 +24,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
 
-APP_TITLE = "Fast Kinetics Evaluator 1.0.0"
+APP_TITLE = "Fast Kinetics Evaluator 1.0.1"
 
 
 def get_viridis_cmap():
@@ -41,7 +44,7 @@ MANUAL_SECTIONS = {
         "blocks": [
             ("heading", "Overview"),
             ("body", (
-                "Fast Kinetics Evaluator 1.0.0 is a standalone desktop scientific software tool engineered for "
+                "Fast Kinetics Evaluator 1.0.1 is a standalone desktop scientific software tool engineered for "
                 "rapid, batch-capable evaluation, quality control, outlier filtering, non-linear kinetic curve "
                 "fitting, and publication-grade export of time-resolved fluorescence spectroscopy datasets "
                 "(such as Thioflavin-T [ThT] amyloid fibrillization assays or cyclic emission scans)."
@@ -308,18 +311,7 @@ class ManualInfoDialog(tk.Toplevel):
         btn_bar = ttk.Frame(self, padding=(14, 6, 14, 10))
         btn_bar.pack(fill=tk.X, side=tk.BOTTOM)
 
-        btn_close = tk.Button(
-            btn_bar,
-            text="Close Manual",
-            command=self.destroy,
-            bg="#1F4E78",
-            fg="white",
-            font=("Segoe UI", 9, "bold"),
-            padx=16,
-            pady=4,
-            relief=tk.FLAT,
-            cursor="hand2",
-        )
+        btn_close = ttk.Button(btn_bar, text="Close Manual", command=self.destroy, cursor="hand2", style="Primary.TButton")
         btn_close.pack(side=tk.RIGHT)
 
         top_bar = ttk.Frame(self, padding=(14, 10, 14, 6))
@@ -451,18 +443,7 @@ def create_info_labelframe(parent, title_text, manual_key, extra_btn_spec=None, 
 
     if extra_btn_spec is not None:
         btn_txt, btn_cmd = extra_btn_spec
-        b_extra = tk.Button(
-            hdr,
-            text=btn_txt,
-            command=btn_cmd,
-            bg="#2F5597",
-            fg="white",
-            font=("Segoe UI", 7, "bold"),
-            padx=5,
-            pady=0,
-            relief=tk.FLAT,
-            cursor="hand2",
-        )
+        b_extra = ttk.Button(hdr, text=btn_txt, command=btn_cmd, cursor="hand2", style="SmallSecondary.TButton")
         b_extra.pack(side=tk.LEFT, padx=(2, 3))
 
     lf.configure(labelwidget=hdr)
@@ -1227,18 +1208,7 @@ class FileImportPreviewDialog(tk.Toplevel):
 
         ttk.Button(btn_row, text="Cancel", command=self.destroy).pack(side=tk.RIGHT, padx=(6, 0))
 
-        self.btn_confirm = tk.Button(
-            btn_row,
-            text="✔ Confirm & Import File(s)",
-            command=self._on_confirm,
-            bg="#217346",
-            fg="white",
-            font=("Segoe UI", 10, "bold"),
-            padx=16,
-            pady=5,
-            relief=tk.FLAT,
-            cursor="hand2",
-        )
+        self.btn_confirm = ttk.Button(btn_row, text="✔ Confirm & Import File(s)", command=self._on_confirm, cursor="hand2", style="Success.TButton")
         self.btn_confirm.pack(side=tk.RIGHT)
 
         ttk.Label(
@@ -2582,10 +2552,7 @@ class ModelInfoDialog(tk.Toplevel):
         start_name = initial_model_name if initial_model_name in FIT_MODELS else model_names[0]
         self.var_selected = tk.StringVar(value=start_name)
 
-        btn_close = tk.Button(
-            self, text="Close Guide", command=self.destroy,
-            bg="#1F4E78", fg="white", font=("Segoe UI", 10, "bold"), padx=18, pady=5, relief=tk.FLAT, cursor="hand2"
-        )
+        btn_close = ttk.Button(self, text="Close Guide", command=self.destroy, cursor="hand2", style="Primary.TButton")
         btn_close.pack(side=tk.BOTTOM, pady=(0, 10))
 
         top_bar = ttk.Frame(self, padding=(14, 10, 14, 6))
@@ -2774,13 +2741,7 @@ class CurveFittingWindow(tk.Toplevel):
         cb_mod.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
         cb_mod.bind("<<ComboboxSelected>>", lambda _e: self._on_model_ui_update())
 
-        btn_info = tk.Button(
-            model_row,
-            text="ℹ Info / Equation",
-            command=lambda: ModelInfoDialog(self, self.var_model.get()),
-            bg="#2F5597", fg="white", font=("Segoe UI", 9, "bold"),
-            padx=8, pady=3, relief=tk.FLAT, cursor="hand2"
-        )
+        btn_info = ttk.Button(model_row, text="ℹ Info / Equation", command=lambda: ModelInfoDialog(self, self.var_model.get()), cursor="hand2", style="Secondary.TButton")
         btn_info.pack(side=tk.RIGHT)
 
         lf_win = create_info_labelframe(left_col, "3. Optional Fitting Time Window", "fit_studio_window", padding=8)
@@ -2828,27 +2789,13 @@ class CurveFittingWindow(tk.Toplevel):
         act_frame = ttk.Frame(left_col)
         act_frame.pack(fill=tk.X, pady=(0, 6))
 
-        btn_fit_cur = tk.Button(
-            act_frame, text="Fit Current Curve", command=self.on_fit_current,
-            bg="#C55A11", fg="white", font=("Segoe UI", 10, "bold"),
-            padx=10, pady=6, relief=tk.FLAT, cursor="hand2"
-        )
+        btn_fit_cur = ttk.Button(act_frame, text="Fit Current Curve", command=self.on_fit_current, cursor="hand2", style="Accent.TButton")
         btn_fit_cur.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
 
-        btn_fit_all = tk.Button(
-            act_frame, text="Fit All Loaded Files", command=self.on_fit_all,
-            bg="#1F4E78", fg="white", font=("Segoe UI", 10, "bold"),
-            padx=10, pady=6, relief=tk.FLAT, cursor="hand2"
-        )
+        btn_fit_all = ttk.Button(act_frame, text="Fit All Loaded Files", command=self.on_fit_all, cursor="hand2", style="Primary.TButton")
         btn_fit_all.pack(side=tk.RIGHT, fill=tk.X, expand=True, padx=(4, 0))
 
-        btn_export_code = tk.Button(
-            left_col,
-            text="💾 Export Plot as Editable Python (.py) / LaTeX (.tex)",
-            command=self._on_export_studio_plot,
-            bg="#217346", fg="white", font=("Segoe UI", 9, "bold"),
-            padx=8, pady=5, relief=tk.FLAT, cursor="hand2"
-        )
+        btn_export_code = ttk.Button(left_col, text="💾 Export Plot as Editable Python (.py) / LaTeX (.tex)", command=self._on_export_studio_plot, cursor="hand2", style="Success.TButton")
         btn_export_code.pack(fill=tk.X, pady=(0, 8))
 
         lf_res = create_info_labelframe(left_col, "5. Active Sample Fit Parameters", "fit_studio_params", padding=6)
@@ -3254,6 +3201,60 @@ class FastKineticsApp:
         style = ttk.Style()
         try:
             style.theme_use("clam")
+            style.configure(
+                "Primary.TButton", background="#1F4E78", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(12, 5),
+                font=("Helvetica", 11, "bold") if sys.platform == "darwin" else ("Segoe UI", 9, "bold"),
+            )
+            style.map("Primary.TButton",
+                background=[("disabled", "#9FB3C8"), ("pressed", "#163A5A"), ("active", "#2F5597")],
+                foreground=[("disabled", "#E6ECF2")],
+            )
+            style.configure(
+                "SmallPrimary.TButton", background="#1F4E78", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(6, 2),
+                font=("Helvetica", 10, "bold") if sys.platform == "darwin" else ("Segoe UI", 8, "bold"),
+            )
+            style.map("SmallPrimary.TButton",
+                background=[("disabled", "#9FB3C8"), ("pressed", "#163A5A"), ("active", "#2F5597")],
+                foreground=[("disabled", "#E6ECF2")],
+            )
+            style.configure(
+                "Secondary.TButton", background="#2F5597", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(9, 4),
+                font=("Helvetica", 11, "bold") if sys.platform == "darwin" else ("Segoe UI", 9, "bold"),
+            )
+            style.map("Secondary.TButton",
+                background=[("disabled", "#A6B8D4"), ("pressed", "#1F3B6E"), ("active", "#3D66AD")],
+                foreground=[("disabled", "#E9EEF5")],
+            )
+            style.configure(
+                "SmallSecondary.TButton", background="#2F5597", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(5, 1),
+                font=("Helvetica", 9, "bold") if sys.platform == "darwin" else ("Segoe UI", 7, "bold"),
+            )
+            style.map("SmallSecondary.TButton",
+                background=[("disabled", "#A6B8D4"), ("pressed", "#1F3B6E"), ("active", "#3D66AD")],
+                foreground=[("disabled", "#E9EEF5")],
+            )
+            style.configure(
+                "Accent.TButton", background="#C55A11", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(10, 5),
+                font=("Helvetica", 11, "bold") if sys.platform == "darwin" else ("Segoe UI", 9, "bold"),
+            )
+            style.map("Accent.TButton",
+                background=[("disabled", "#E0B495"), ("pressed", "#9A440B"), ("active", "#D96B1F")],
+                foreground=[("disabled", "#F8F1EC")],
+            )
+            style.configure(
+                "Success.TButton", background="#217346", foreground="white",
+                borderwidth=0, focusthickness=0, padding=(14, 6),
+                font=("Helvetica", 11, "bold") if sys.platform == "darwin" else ("Segoe UI", 10, "bold"),
+            )
+            style.map("Success.TButton",
+                background=[("disabled", "#9FC5AE"), ("pressed", "#185735"), ("active", "#2A8F58")],
+                foreground=[("disabled", "#EAF4EE")],
+            )
         except tk.TclError:
             pass
 
@@ -3282,21 +3283,7 @@ class FastKineticsApp:
         e_sub = ttk.Entry(p5, textvariable=self.var_subfolder, width=18)
         e_sub.grid(row=0, column=3, padx=(0, 12), sticky="w")
 
-        btn_export = tk.Button(
-            p5,
-            text="  📊  EVALUATE & EXPORT ALL TO EXCEL  ",
-            command=self.on_export_all,
-            bg="#217346",
-            fg="white",
-            activebackground="#185735",
-            activeforeground="white",
-            font=("Segoe UI", 10, "bold"),
-            padx=14,
-            pady=5,
-            relief=tk.RAISED,
-            bd=2,
-            cursor="hand2"
-        )
+        btn_export = ttk.Button(p5, text="  📊  EVALUATE & EXPORT ALL TO EXCEL  ", command=self.on_export_all, cursor="hand2", style="Success.TButton")
         btn_export.grid(row=0, column=4, padx=(4, 0), sticky="e")
 
         p5.columnconfigure(1, weight=1)
@@ -3341,20 +3328,7 @@ class FastKineticsApp:
             p1, text="Re-parse Loaded Files", command=self.on_apply_parameters
         ).grid(row=0, column=10, padx=(2, 8))
 
-        btn_sw_overview = tk.Button(
-            p1,
-            text="📘 Software Overview",
-            command=lambda: ManualInfoDialog(self.root, "overview"),
-            bg="#1F4E78",
-            fg="white",
-            activebackground="#163A5A",
-            activeforeground="white",
-            font=("Segoe UI", 9, "bold"),
-            padx=10,
-            pady=3,
-            relief=tk.FLAT,
-            cursor="hand2",
-        )
+        btn_sw_overview = ttk.Button(p1, text="📘 Software Overview", command=lambda: ManualInfoDialog(self.root, "overview"), cursor="hand2", style="Primary.TButton")
         btn_sw_overview.grid(row=0, column=11, padx=(4, 0), sticky="e")
         p1.columnconfigure(11, weight=1)
 
@@ -3451,32 +3425,10 @@ class FastKineticsApp:
         e_mad = ttk.Entry(mad_bar_p3, textvariable=self.var_mad_thresh, width=5)
         e_mad.pack(side=tk.LEFT, padx=(0, 5))
 
-        btn_mad_cur = tk.Button(
-            mad_bar_p3,
-            text="Auto-Filter (Current)",
-            command=self.on_auto_filter_current,
-            bg="#2F5597",
-            fg="white",
-            font=("Segoe UI", 8, "bold"),
-            padx=6,
-            pady=2,
-            relief=tk.FLAT,
-            cursor="hand2"
-        )
+        btn_mad_cur = ttk.Button(mad_bar_p3, text="Auto-Filter (Current)", command=self.on_auto_filter_current, cursor="hand2", style="SmallSecondary.TButton")
         btn_mad_cur.pack(side=tk.LEFT, padx=(0, 4))
 
-        btn_mad_all = tk.Button(
-            mad_bar_p3,
-            text="Auto-Filter All",
-            command=self.on_auto_filter_all,
-            bg="#1F4E78",
-            fg="white",
-            font=("Segoe UI", 8, "bold"),
-            padx=6,
-            pady=2,
-            relief=tk.FLAT,
-            cursor="hand2"
-        )
+        btn_mad_all = ttk.Button(mad_bar_p3, text="Auto-Filter All", command=self.on_auto_filter_all, cursor="hand2", style="SmallPrimary.TButton")
         btn_mad_all.pack(side=tk.LEFT)
 
         self.lbl_active_spec_info = ttk.Label(
@@ -3569,32 +3521,10 @@ class FastKineticsApp:
         )
         chk_all_spec.pack(side=tk.LEFT, padx=(0, 4))
 
-        btn_open_fit = tk.Button(
-            ctrl_row,
-            text="📈 Fit Studio...",
-            command=self.on_open_fitting_studio,
-            bg="#C55A11",
-            fg="white",
-            font=("Segoe UI", 9, "bold"),
-            padx=8,
-            pady=3,
-            relief=tk.FLAT,
-            cursor="hand2"
-        )
+        btn_open_fit = ttk.Button(ctrl_row, text="📈 Fit Studio...", command=self.on_open_fitting_studio, cursor="hand2", style="Accent.TButton")
         btn_open_fit.pack(side=tk.RIGHT, padx=(3, 0))
 
-        btn_export_plot = tk.Button(
-            ctrl_row,
-            text="💾 Export (.py/.tex)",
-            command=self.export_plot_code_dialog,
-            bg="#2F5597",
-            fg="white",
-            font=("Segoe UI", 9, "bold"),
-            padx=8,
-            pady=3,
-            relief=tk.FLAT,
-            cursor="hand2"
-        )
+        btn_export_plot = ttk.Button(ctrl_row, text="💾 Export (.py/.tex)", command=self.export_plot_code_dialog, cursor="hand2", style="Secondary.TButton")
         btn_export_plot.pack(side=tk.RIGHT)
 
         toolbar_frame = ttk.Frame(p4)

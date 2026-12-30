@@ -1,4 +1,4 @@
-# Fast Kinetics Evaluator 1.0.0
+# Fast Kinetics Evaluator 1.0.1
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25266193.svg)](https://doi.org/10.5281/zenodo.25266193)
 
 **Fast Kinetics Evaluator** is a standalone desktop scientific software tool designed to reconstruct and evaluate kinetic trajectories from **full emission spectra recorded sequentially over time** (cyclic spectral scans, e.g., on Edinburgh Instruments FLS980 or compatible spectrometers). Unlike conventional single-wavelength kinetic tools, it extracts kinetic time courses by averaging emission intensities within a user-defined spectral window $[\lambda_{\text{center}} - \text{HW}, \lambda_{\text{center}} + \text{HW}]$, enabling simultaneous spectral quality control, peak-shift detection, statistical outlier filtering, non-linear curve fitting, and publication-grade export.
@@ -36,13 +36,13 @@
 ## Installation & Usage
 
 ### Windows Standalone Executable (No Installation Required)
-Download `Fast_Kinetics_Evaluator_1.0.0.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
+Download `Fast_Kinetics_Evaluator_1.0.1.exe` directly from the [Releases](https://github.com/burney87/fast-kinetics-evaluator/releases) page and double-click to run — no Python installation required.
 
 ### Direct Install via `pip` (Without Cloning)
 Install the package directly from GitHub into your Python environment (Python 3.9+ with `tkinter` required; on Debian/Ubuntu Linux install `python3-tk` if missing):
 ```bash
 pip install git+https://github.com/burney87/fast-kinetics-evaluator.git
-python -m "Fast_Kinetics_Evaluator_1.0.0"
+python -m Fast_Kinetics_Evaluator
 ```
 
 ### Local Source Setup (Manual Clone)
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 
 #### Running the Application
 ```bash
-python Fast_Kinetics_Evaluator_1.0.0.py
+python Fast_Kinetics_Evaluator.py
 ```
 
 Click any circular **`i`** icon in a panel title or the **`Software Overview`** button in the top bar to open the built-in interactive User Manual. A full illustrated PDF guide is also included (`Fast_Kinetics_Evaluator_1_0_0_User_Manual.pdf`).
@@ -97,7 +97,7 @@ If you use **Fast Kinetics Evaluator** in your research or publications, please 
 @software{Bocskei_Antal_Fast_Kinetics_Evaluator_2026,
   author       = {Bőcskei-Antal, Barnabás},
   title        = {{Fast Kinetics Evaluator}},
-  version      = {1.0.0},
+  version      = {1.0.1},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25266194},

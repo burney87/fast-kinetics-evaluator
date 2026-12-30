@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fast-kinetics-evaluator"
-version = "1.0.0"
+version = "1.0.1"
 description = "Batch evaluation, spectral quality control, outlier filtering, and non-linear kinetic curve fitting for cyclic fluorescence emission scans."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -24,4 +24,4 @@ Homepage = "https://github.com/burney87/fast-kinetics-evaluator"
 Repository = "https://github.com/burney87/fast-kinetics-evaluator"
 
 [tool.setuptools]
-py-modules = ["Fast_Kinetics_Evaluator_1.0.0"]
+py-modules = ["Fast_Kinetics_Evaluator"]
